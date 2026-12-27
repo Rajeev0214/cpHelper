@@ -1,6 +1,6 @@
-# Panel Lab
+# cpHelper
 
-Panel Lab opens a Chrome side panel beside a Codeforces, AtCoder or CSES problem. Write code, edit sample cases and run them through Judge0 or a local C++ compiler. The panel compares the results with the expected output.
+cpHelper opens a Chrome side panel beside a Codeforces, AtCoder or CSES problem. Write code, edit sample cases and run them through Judge0 or a local C++ compiler. The panel compares the results with the expected output.
 
 ## Features
 
@@ -30,7 +30,7 @@ npm.cmd run build
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked**. Select the **chromium** folder containing `manifest.json`.
 3. Open a supported problem. Refresh it if it was open during installation.
-4. Click **Panel Lab** in Chrome's extensions menu. Open **Settings** in the panel and choose one backend below.
+4. Click **cpHelper** in Chrome's extensions menu. Open **Settings** in the panel and choose one backend below.
 
 ### Local C++ runner
 
@@ -42,7 +42,7 @@ npm.cmd run build
 
 ```powershell
 g++ --version
-$extensionId = Read-Host "Panel Lab extension ID"
+$extensionId = Read-Host "cpHelper extension ID"
 npm.cmd run local -- $extensionId
 ```
 
@@ -77,7 +77,7 @@ The manifest and npm package have separate versions. Dependency ranges below com
 
 | Component | Version |
 | --- | --- |
-| Panel Lab extension | 5.1.0, Manifest V3, minimum Chrome 141 |
+| cpHelper extension | 5.1.0, Manifest V3, minimum Chrome 141 |
 | npm package `panel-lab` | 5.0.0 |
 | `codemirror` | ^6.0.1 |
 | `@codemirror/state`, `view`, `lang-cpp`, `lang-java`, `lang-python`, `lang-javascript`, `theme-one-dark` | ^6.0.0 each |
@@ -90,4 +90,4 @@ The panel uses HTML, CSS and JavaScript. The native runner uses Node.js and g++.
 
 [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](PRIVACY.md)
 
-Panel Lab is not affiliated with Codeforces, AtCoder or CSES.
+cpHelper is not affiliated with Codeforces, AtCoder or CSES.

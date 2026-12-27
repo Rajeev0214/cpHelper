@@ -1,4 +1,4 @@
-# Panel Lab architecture
+# cpHelper architecture
 
 Chrome loads `chromium/manifest.json`. Paths below are relative to the project root. The extension and the local Node.js server run in separate processes.
 

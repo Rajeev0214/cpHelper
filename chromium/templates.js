@@ -2,7 +2,7 @@
   const key = 'panelTemplates';
   function validate(data, families) {
     if (data?.version !== 1 || !Array.isArray(data.templates))
-      throw Error('Choose a Panel Lab templates JSON backup.');
+      throw Error('Choose a cpHelper templates JSON backup.');
     const ids = new Set(), defaults = new Set();
     const templates = data.templates.map(({id,name,language,tags,code,isDefault=false}, index) => {
       if (typeof id !== 'string' || !id || ids.has(id) ||

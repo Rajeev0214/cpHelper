@@ -1,6 +1,6 @@
-# Panel Lab · Technology stack
+# cpHelper · Technology stack
 
-Panel Lab v5.0.8 is a Chrome extension for writing and testing competitive programming solutions alongside Codeforces, AtCoder and CSES problems. It runs code through a user-configured Judge0 server or an optional local C++ runner.
+cpHelper v5.0.8 is a Chrome extension for writing and testing competitive programming solutions alongside Codeforces, AtCoder and CSES problems. It runs code through a user-configured Judge0 server or an optional local C++ runner.
 
 ## Components
 

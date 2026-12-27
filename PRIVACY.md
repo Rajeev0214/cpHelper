@@ -1,8 +1,8 @@
-# Panel Lab privacy
+# cpHelper privacy
 
 ## What the extension reads
 
-Panel Lab reads the active panel's tab URL to identify the problem and restore its draft. Content scripts read sample inputs and outputs from matching Codeforces, AtCoder and CSES pages. They return the page URL and samples to the panel.
+cpHelper reads the active panel's tab URL to identify the problem and restore its draft. Content scripts read sample inputs and outputs from matching Codeforces, AtCoder and CSES pages. They return the page URL and samples to the panel.
 
 ## What stays on the device
 

@@ -1,4 +1,4 @@
-# Using Panel Lab
+# Using cpHelper
 
 Follow the [Windows installation and backend setup](../README.md#windows-installation) first.
 

@@ -149,7 +149,7 @@ function createCasePanel() {
     }
     if (ticket !== generation) return;
     reading = false;
-    $('sample-note').textContent = samples.length ? '' : connected ? 'No samples found' : 'No samples found. Refresh the problem page to reconnect Panel Lab.';
+    $('sample-note').textContent = samples.length ? '' : connected ? 'No samples found' : 'No samples found. Refresh the problem page to reconnect cpHelper.';
   }
 
   input.oninput = expected.oninput = () => {

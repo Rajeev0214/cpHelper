@@ -1,7 +1,7 @@
 // Native tab-scoped panel; never enable a window-wide default panel.
 // Never forward arbitrary exceptions (which might contain API credentials)
 // to the console. User-facing Judge0 errors are handled separately.
-function report() { console.warn('Panel Lab: background operation failed.'); }
+function report() { console.warn('cpHelper: background operation failed.'); }
 function configureTab(tabId) {
   if (!Number.isInteger(tabId) || tabId < 0) return Promise.resolve();
   return chrome.sidePanel.setOptions({

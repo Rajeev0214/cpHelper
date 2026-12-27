@@ -242,7 +242,7 @@ async function workerRequest(message,stage,deadline){
     ]);
   }finally{clearTimeout(timer);}
   if(Date.now()>=deadline)throw Error(timeoutMessage);
-  if(!reply||typeof reply!=='object')throw Error('No background response during '+stage+'. Reload Panel Lab at chrome://extensions, reopen the panel, and try again.');
+  if(!reply||typeof reply!=='object')throw Error('No background response during '+stage+'. Reload cpHelper at chrome://extensions, reopen the panel, and try again.');
   if(reply.error){const error=Error(reply.error);if(reply.gateway)error.gateway=reply.gateway;throw error;}
   return reply;
 }
@@ -442,7 +442,7 @@ if(api?.runtime?.id&&Number.isInteger(tabId)&&tabId>=0){
     $('site-label').hidden=false;
     $('site-label').textContent='Google navigation — closing panel';
     api.sidePanel.close({tabId}).catch(error=>{
-      console.warn('Panel Lab: close failed',error);closing=false;
+      console.warn('cpHelper: close failed',error);closing=false;
       activateScope(latestUrl);status.textContent='Could not close automatically';
     });
   });

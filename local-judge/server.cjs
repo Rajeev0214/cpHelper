@@ -107,12 +107,12 @@ function createServer({runner,languages,token,extensionId,now=Date.now}){
     const port=req.socket.localPort;
     if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host))return send(res,403,{error:'Loopback host required.'});
     const expected='chrome-extension://'+extensionId;
-    if(req.headers['x-panel-lab-id']!==extensionId||(req.headers.origin!==undefined&&req.headers.origin!==expected))return send(res,403,{error:'Panel Lab origin required.'});
+    if(req.headers['x-panel-lab-id']!==extensionId||(req.headers.origin!==undefined&&req.headers.origin!==expected))return send(res,403,{error:'cpHelper origin required.'});
     if(!safeEqual(req.headers['x-auth-token'],token)&&!safeEqual(req.headers.authorization,'Bearer '+token))return send(res,401,{error:'Local API authentication required.'});
     let url;
     try{url=new URL(req.url,'http://127.0.0.1:'+port);}catch{return send(res,400,{error:'Invalid request.'});}
     const b64=url.searchParams.get('base64_encoded')==='true';
-    if(req.method==='GET'&&url.pathname==='/about')return send(res,200,{name:'Panel Lab Local Judge',version:'1.0.0',api:'Judge0-compatible subset'});
+    if(req.method==='GET'&&url.pathname==='/about')return send(res,200,{name:'cpHelper Local Judge',version:'1.0.0',api:'Judge0-compatible subset'});
     if(req.method==='GET'&&url.pathname==='/languages')return send(res,200,languages);
     if(req.method==='POST'&&url.pathname==='/submissions'){
       if(url.searchParams.get('wait')==='true')return send(res,400,{error:'Only asynchronous submissions are supported.'});
@@ -147,7 +147,7 @@ function createServer({runner,languages,token,extensionId,now=Date.now}){
 }
 async function main(){
   const extensionId=process.argv[2];
-  if(!/^[a-p]{32}$/.test(extensionId||'')){console.error('Usage: npm run local -- <Panel Lab extension ID>');process.exitCode=1;return;}
+  if(!/^[a-p]{32}$/.test(extensionId||'')){console.error('Usage: npm run local -- <cpHelper extension ID>');process.exitCode=1;return;}
   console.warn('NO SANDBOX. Only run trusted C++ code. Programs have your account permissions.');
   let languages;
   try{languages=native.languages();}catch(error){console.error(error.message);process.exitCode=1;return;}
@@ -155,7 +155,7 @@ async function main(){
   const token=tokenFromFile();
   const service=createServer({runner,languages,token,extensionId});
   service.server.on('error',()=>{console.error('Could not bind the local API. Check whether port 2358 is already in use.');process.exitCode=1;});
-  service.server.listen(PORT,'127.0.0.1',()=>console.log('Panel Lab Local Judge listening on http://127.0.0.1:2358 (authentication required). Copy the token from your home folder (.panel-lab-token); do not share it.'));
+  service.server.listen(PORT,'127.0.0.1',()=>console.log('cpHelper Local Judge listening on http://127.0.0.1:2358 (authentication required). Copy the token from your home folder (.panel-lab-token); do not share it.'));
   let stopping=false;
   for(const event of ['SIGINT','SIGTERM'])process.on(event,async()=>{if(stopping)return;stopping=true;await service.stop();});
 }
