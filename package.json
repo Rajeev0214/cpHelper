@@ -1,0 +1,28 @@
+{
+  "name": "panel-lab",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "local": "node local-judge/server.cjs",
+    "test:local": "node tests/local-test.cjs",
+    "posttest": "npm run test:local",
+    "build": "esbuild src/editor.js --bundle --format=iife --global-name=PanelCodeMirror --outfile=chromium/editor.bundle.js",
+    "test": "node tests/test.cjs && node tests/panel-test.cjs && node tests/languages-test.cjs && node tests/worker-test.cjs && node tests/options-test.cjs && node tests/editor-tab-test.mjs && node tests/templates-test.mjs && node tests/editor-actions-test.mjs"
+  },
+  "dependencies": {
+    "codemirror": "^6.0.1",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@codemirror/lang-cpp": "^6.0.0",
+    "@codemirror/lang-java": "^6.0.0",
+    "@codemirror/lang-python": "^6.0.0",
+    "@codemirror/lang-javascript": "^6.0.0",
+    "@codemirror/theme-one-dark": "^6.0.0",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/language": "^6.13.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

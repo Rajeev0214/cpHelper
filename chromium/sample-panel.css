@@ -1,0 +1,25 @@
+.case-head{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--line);margin-bottom:5px}
+#case-tabs{display:flex;flex:1;min-width:0;gap:4px;overflow-x:auto;scrollbar-width:thin}
+#case-tabs button{flex:none;text-align:left;padding:5px 8px;border-radius:5px;font-size:12px}
+#case-tabs button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#case-summary,#run-status[data-passed=true]{color:var(--accent)}
+#case-tabs button.passed{background:#167442;border-color:#106036;color:white;opacity:1}
+#case-tabs button.failed{background:#b52b38;border-color:#952130;color:white;opacity:1}
+#case-tabs button:is(.passed,.failed)[aria-pressed=true]{box-shadow:inset 0 -3px white}
+#case-tabs button:focus-visible{outline-offset:-3px}
+#case-tabs button:is(.passed,.failed):focus-visible{outline-color:white}
+#case-summary{font-size:11px;font-weight:650;text-align:center;max-width:34%}
+#sample-note{color:var(--muted);font-size:12px}
+#case-content textarea{margin:3px 0 6px;white-space:pre;overflow:auto}
+#case-content label{font-size:12px;font-weight:600}
+#case-content #stdout{margin-top:4px}
+#case-content #run-compiler{color:var(--muted);margin-bottom:4px}
+
+#add-case,#delete-case{flex:none;padding:4px 7px;font-size:12px}
+#add-case{font-size:18px;line-height:1;border-style:dashed}
+#add-case:hover{color:var(--accent);background:var(--soft)}
+#delete-case:hover{color:white;background:#b52b38}
+#case-tabs:empty{display:none}
+#case-summary{margin-left:auto}
+.case-head{flex-wrap:wrap}
+#case-tabs{min-width:min(110px,100%)}

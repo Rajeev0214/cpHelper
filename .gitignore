@@ -1,0 +1,30 @@
+node_modules/
+chromium/editor.bundle.js
+
+# Credentials and local configuration
+.env
+.env.*
+*.env
+.panel-lab-token*
+*token
+*token.*
+*secret.*
+*credentials.*
+*.key
+*.pem
+
+# Logs, archives and backups
+*.log
+*.log.*
+logs/
+*.zip
+*.bak
+*.backup
+*.old
+*~
+backup*/
+*backup*/
+panel-lab-phase*/
+panel-lab-templates*.json
+
+start-judge.bat

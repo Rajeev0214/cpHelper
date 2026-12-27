@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Phase 3 parser tests</title>
+<script src="../chromium/samples.js"></script>
+<pre id="report"></pre>
+<script>
+const report=document.querySelector('#report');
+function check(label,actual,expected){
+  if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(label+': '+JSON.stringify(actual));
+  report.textContent+='PASS '+label+'\n';
+}
+async function test(){
+  for(const [name,expected] of [
+    ['codeforces',[{input:'3\n1  2\n\n3',output:'6\n7\n'},{input:'abc\n\nxyz',output:'<&>'}]],
+    ['atcoder',[{input:'2\n1 2',output:'3'},{input:'2\n1 2',output:'3'}]],
+    ['cses',[{input:'3\n',output:'3 10\n5 16\n'},{input:'1',output:'1'}]]
+  ]){
+    const frame=document.createElement('iframe');frame.hidden=true;
+    const ready=new Promise(resolve=>frame.onload=resolve);
+    frame.srcdoc=({"cses": "<div class=\"content\"><h2>Input</h2><p>Read an integer.</p><h2>Output</h2><p>Print the sequence.</p>\n<h2>Example</h2><p>Input:</p><pre>3\n</pre><p>Output:</p><pre>3 10\n5 16\n</pre>\n<h2>Example 2</h2><strong>Input:</strong><pre>1</pre><strong>Output:</strong><pre>1</pre></div>\n", "codeforces": "<div class=\"sample-test\">\n<div class=\"input\"><pre><div class=\"test-example-line\">3</div><div>1  2</div><div></div><div>3</div></pre></div>\n<div class=\"output\"><pre>6<br>7<br></pre></div>\n<div class=\"input\"><pre>abc<br><br>xyz</pre></div>\n<div class=\"output\"><pre>&lt;&amp;&gt;</pre></div></div>\n", "atcoder": "<div id=\"task-statement\">\n<span class=\"lang-ja\" style=\"display:none\"><section><h3>\u5165\u529b\u4f8b 1</h3><pre>hidden</pre><h3>\u51fa\u529b\u4f8b 1</h3><pre>0</pre></section></span>\n<span class=\"lang-en\"><section><h3>Input</h3><pre>N M</pre><h3>Sample Input 1<button>Copy</button></h3><pre>2\n1 2<button>Copy</button></pre></section><section><h3>Sample Output 1</h3><pre>3</pre></section>\n<section><h3>Sample Input 2</h3><pre>2\n1 2</pre><h3>Sample Output 2</h3><pre>3</pre></section></span></div>\n"})[name];document.body.append(frame);await ready;
+    const doc=frame.contentDocument;
+    check(name,PanelSamples[name](doc),expected);
+    if(name==='atcoder'){
+      doc.querySelector('.lang-ja').style.display='block';doc.querySelector('.lang-en').hidden=true;
+      check('Japanese only',PanelSamples.atcoder(doc),[{input:'hidden',output:'0'}]);
+    }
+    doc.body.replaceChildren();
+    check(name+' missing samples',PanelSamples[name](doc),[]);
+    frame.remove();
+  }
+  report.textContent+='All parser tests passed';
+}
+test().catch(e=>report.textContent+='FAIL '+e.message);
+</script>

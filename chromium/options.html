@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Judge0 settings - Panel Lab</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="judge0.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main class="settings-form">
+    <h1>Execution settings</h1>
+    <form id="form">
+      <label for="backend">Execution backend</label>
+      <select id="backend">
+        <option value="judge0">Judge0 (your own key)</option>
+        <option value="local">Local runner (advanced)</option>
+      </select>
+      <div id="local-info" hidden>
+        <p role="alert"><strong>No sandbox.</strong> C++ programs run with your account permissions and can read or change files and access the network. Only run code you trust.</p>
+        <p>Start the Node.js runner from the project folder with g++ on PATH.</p>
+        <code id="local-command" style="overflow-wrap:anywhere"></code>
+        <p>Paste the secret from .panel-lab-token in your home folder. Local execution supports C++ only.</p>
+      </div>
+      <label for="base">API base URL</label>
+      <input id="base" type="url" placeholder="https://your-judge0-server.example" required>
+      <label for="auth-type">Authentication</label>
+      <select id="auth-type">
+        <option value="none">None (public API)</option>
+        <option value="x-auth-token">X-Auth-Token</option>
+        <option value="bearer">Bearer</option>
+        <option value="rapidapi">RapidAPI</option>
+      </select>
+      <div id="token-control" hidden>
+        <label for="token" id="token-label">API token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="auth-hint" disabled>
+        <p id="auth-hint"></p>
+      </div>
+      <div id="rapid-host-control" hidden>
+        <label for="rapid-host">X-RapidAPI-Host (from base URL)</label>
+        <input id="rapid-host" type="text" readonly>
+      </div>
+      <p>Keys are stored locally in your browser, not encrypted. Remote servers require HTTPS.</p>
+      <div class="settings-actions">
+        <button type="button" id="test-connection" disabled>Test connection</button>
+        <button class="primary" type="submit" id="save" disabled>Save and fetch languages</button>
+      </div>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

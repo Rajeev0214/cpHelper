@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Panel Lab",
+  "version": "5.1.0",
+  "description": "Tab-specific coding panel for Codeforces, AtCoder and CSES.",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "minimum_chrome_version": "141",
+  "action": {
+    "default_title": "Toggle Panel Lab"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/contest/*/problem/*",
+        "https://codeforces.com/problemset/problem/*",
+        "https://www.codeforces.com/contest/*/problem/*",
+        "https://www.codeforces.com/problemset/problem/*",
+        "https://atcoder.jp/contests/*/tasks/*",
+        "https://cses.fi/problemset/task/*",
+        "https://codeforces.com/edu/course/*/lesson/*/practice/contest/*/problem/*",
+        "https://codeforces.com/edu/course/*/lesson/*/practice/gym/*/problem/*",
+        "https://codeforces.com/group/*/contest/*/problem/*",
+        "https://codeforces.com/group/*/gym/*/problem/*",
+        "https://codeforces.com/gym/*/problem/*",
+        "https://codeforces.com/problemsets/*/problem/*/*",
+        "https://www.codeforces.com/edu/course/*/lesson/*/practice/contest/*/problem/*",
+        "https://www.codeforces.com/edu/course/*/lesson/*/practice/gym/*/problem/*",
+        "https://www.codeforces.com/group/*/contest/*/problem/*",
+        "https://www.codeforces.com/group/*/gym/*/problem/*",
+        "https://www.codeforces.com/gym/*/problem/*",
+        "https://www.codeforces.com/problemsets/*/problem/*/*",
+        "https://www.atcoder.jp/contests/*/tasks/*",
+        "https://www.cses.fi/problemset/task/*"
+      ],
+      "js": [
+        "samples.js",
+        "sample-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
